@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import './globals.css';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://buildlog-three.vercel.app'),
@@ -32,3 +33,15 @@ export const metadata: Metadata = {
       'Document every Idea, Prototype, Failure, and Breakthrough in one clean engineering timeline.',
   },
 };
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html lang="en">
+      <body className="antialiased">{children}</body>
+    </html>
+  );
+}
